@@ -1,0 +1,93 @@
+
+# Python virtual environment
+.venv/
+__pycache__/
+*.pyc
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyc
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+
+# Test cache
+.pytest_cache/
+
+# IDE settings
+.vscode/
+
+# Logs
+*.log
+
+# Uploaded and processed documents
+documents/uploads/
+documents/processed/
+
+# Vector database (for later)
+chroma_db/
+
+# Docker environment files
+.env.db
+.env.docker
+
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# Local databases and uploaded files
+chroma_db/
+documents/uploads/
+documents/processed/
+documents/chunks/
+
+# Database backups
+*.dump
+*.sql
+
+
+# Python environments
+.venv/
+venv/
+env/
+
+# Python tooling
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Local data
+chroma_db/
+documents/uploads/
+documents/processed/
+documents/chunks/
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+
+# Database backups
+*.dump
+*.sql
+*.backup
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/

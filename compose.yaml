@@ -1,0 +1,109 @@
+services:
+
+  # -----------------------------------
+  # PostgreSQL Database
+  # -----------------------------------
+  db:
+    image: postgres:18-alpine
+
+    container_name: securedocs-postgres
+
+    env_file:
+      - .env.db
+
+    ports:
+      - "5433:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql
+
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+    restart: unless-stopped
+
+
+  # -----------------------------------
+  # FastAPI Backend
+  # -----------------------------------
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+
+    container_name: securedocs-backend
+
+    env_file:
+      - .env.docker
+
+    ports:
+      - "8000:8000"
+
+    volumes:
+      # Persistent ChromaDB
+      - ./chroma_db:/app/chroma_db
+
+      # Uploaded and processed documents
+      - ./documents:/app/documents
+
+      # Cached Sentence Transformers model
+      - huggingface_cache:/root/.cache/huggingface
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+    restart: unless-stopped
+
+
+  # -----------------------------------
+  # React Frontend
+  # -----------------------------------
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+
+      args:
+        VITE_API_URL: http://localhost:8000
+
+    container_name: securedocs-frontend
+
+    ports:
+      - "3000:80"
+
+    depends_on:
+      backend:
+        condition: service_healthy
+
+    restart: unless-stopped
+
+
+# -----------------------------------
+# Persistent Docker Volumes
+# -----------------------------------
+volumes:
+
+  postgres_data:
+
+  huggingface_cache:
