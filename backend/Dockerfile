@@ -21,16 +21,16 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 # Copy backend requirements
-COPY backend/requirements.txt ./requirements.txt
+COPY requirements.txt ./requirements.txt
 
 # Install Python dependencies
 RUN python -m pip install --upgrade pip && \
     python -m pip install --no-cache-dir -r requirements.txt
 
 # Copy FastAPI application
-COPY backend/app ./app
+COPY app ./app
 
-# Create persistent application directories
+# Create application directories
 RUN mkdir -p /app/chroma_db \
     /app/documents/uploads \
     /app/documents/processed \
@@ -39,5 +39,5 @@ RUN mkdir -p /app/chroma_db \
 # FastAPI port
 EXPOSE 8000
 
-# Start FastAPI
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+# Start FastAPI using Render's PORT
+CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]
