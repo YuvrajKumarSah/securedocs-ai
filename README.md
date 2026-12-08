@@ -36,7 +36,6 @@ SecureDocs AI aims to provide:
 - Document permission management.
 - Document deletion and associated vector cleanup.
 - Audit logging for important security events.
-- Docker-based local deployment.
 
 ## Technology Stack
 
@@ -47,14 +46,13 @@ SecureDocs AI aims to provide:
 | Database | PostgreSQL |
 | ORM | SQLAlchemy |
 | Vector database | ChromaDB |
-| Embedding model | sentence-transformers/all-MiniLM-L6-v2 |
-| LLM | OpenAI API (configured model: gpt-4o-mini) |
+| Embedding model | `sentence-transformers/all-MiniLM-L6-v2` |
+| LLM | OpenAI API (`gpt-4o-mini`) |
 | Authentication | JWT |
 | Password hashing | Argon2 |
 | Document processing | PyMuPDF, Pandas, OpenPyXL |
 | Deployment | Docker, Docker Compose, Nginx |
 
-*Confirm the listed model names and libraries against the final configuration before publishing.*
 
 ## System Architecture
 
@@ -109,36 +107,8 @@ ChromaDB stores document embeddings and retrieval metadata separately from Postg
 
 ### Prerequisites
 
-- Git
-- Python 3.12 or another version supported by the project dependencies
-- Node.js and npm
-- Docker Desktop with Docker Compose
-- PostgreSQL, if using a locally managed PostgreSQL instance
-
-### Clone the repository
-
-```bash
-git clone https://github.com/YuvrajKumarSah/securedocs-ai.git
-cd securedocs-ai
-```
-
-### Configure environment variables
-
-Before starting Docker Compose, create the following environment files in the project root:
-
-- `.env.db` — PostgreSQL database configuration.
-- `.env.docker` — Backend application configuration.
-
-Use the required variables from your application configuration.
-
-Required backend settings may include:
-
-- DATABASE_URL
-- SECRET_KEY
-- ACCESS_TOKEN_EXPIRE_MINUTES
-- OPENAI_API_KEY
-
-Never commit actual passwords, API keys or secret values. Keep local environment files excluded through `.gitignore`.
+- **Docker setup:** Git and Docker Desktop (with Docker Compose)
+- **Manual setup (without Docker):** Python 3.12+, Node.js & npm, and PostgreSQL
 
 ### Run using Docker Compose
 
@@ -156,11 +126,10 @@ Consult the Docker configuration and environment example files for the exact ser
 
 ### Access the application
 
-- Frontend: `http://localhost:3000` or the port configured in Docker Compose.
+- Frontend: `http://localhost:3000`
 - Backend API: `http://localhost:8000`
 - API documentation: `http://localhost:8000/docs`
 
-*Update these URLs if your Compose configuration exposes different ports.*
 
 ## API Documentation
 
@@ -198,44 +167,6 @@ SecureDocs AI incorporates several security controls:
 
 ## Screenshots
 
-Add application screenshots to the `docs/screenshots/` directory.
-
-Suggested screenshots:
-1. Login page.
-2. User dashboard.
-3. Admin dashboard.
-4. Document upload and processing.
-5. Document permission management.
-6. AI chat response with source references.
-7. Audit log page.
-
-## Deployment
-
-The application supports Docker-based local deployment through Docker Compose.
-
-**Live application:** [Add deployed frontend URL when available]
-
-**Backend API:** [Add deployed API URL when available]
-
-**API documentation:** [Add deployed API documentation URL when available]
-
-## Future Improvements
-
-- Hybrid semantic and keyword retrieval improvements.
-- More advanced retrieval ranking.
-- Improved document format support.
-- Document version management.
-- Background document processing.
-- More detailed security monitoring.
-- Automated integration and end-to-end testing.
-- Production deployment improvements.
-
-## Author
-
-Developed as an enterprise document search and security project using FastAPI, React, PostgreSQL, ChromaDB and Retrieval-Augmented Generation.
-
-## Screenshots
-
 ### Login
 ![Login](docs/screenshots/login.png)
 
@@ -253,3 +184,13 @@ Developed as an enterprise document search and security project using FastAPI, R
 
 ### Audit Logs
 ![Audit Logs](docs/screenshots/audit-logs.png)
+
+## Deployment
+
+The application supports Docker-based local deployment through Docker Compose.
+
+
+## Author
+
+**Yuvraj Kumar Sah**  
+GitHub: [@YuvrajKumarSah](https://github.com/YuvrajKumarSah)

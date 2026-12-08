@@ -295,6 +295,4 @@ The database constraints ensure that each permission record targets exactly one 
 - Backend: Python and FastAPI
 - Vector Database: ChromaDB
 
----
 
-**Note:** This documentation describes the SQLAlchemy model definitions. Database migrations and the deployed PostgreSQL schema should also be checked when verifying the actual production database.
